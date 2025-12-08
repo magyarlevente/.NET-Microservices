@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\Play.Common",
+    "\\src\\Play.Common\\MongoDB",
+    "\\src\\Play.Common\\Settings"
+  ],
+  "SelectedNode": "\\src\\Play.Common\\Settings\\MongoDbSettings.cs",
+  "PreviewInSolutionExplorer": false
+}

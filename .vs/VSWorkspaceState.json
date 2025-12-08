@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\microservices",
+    "\\microservices\\microservices",
+    "\\microservices\\microservices\\Controllers",
+    "\\microservices\\microservices\\Entities",
+    "\\microservices\\microservices\\Properties"
+  ],
+  "SelectedNode": "\\microservices\\microservices\\Dtos.cs",
+  "PreviewInSolutionExplorer": false
+}
