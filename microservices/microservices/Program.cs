@@ -1,45 +1,31 @@
-﻿using microservices.Entities;          // saját entitásaid, pl. Item
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.Serializers;
-using MongoDB.Driver;
-using Play.Common;                     // IEntity, IRepository<T>
-using Play.Common.Settings;            // ServiceSettings, MongoDbSettings
-using Play.Common.MongoDB;             // MongoRepository<T>, AddMongo(), AddMongoRepository<T>()
-
-BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
-BsonSerializer.RegisterSerializer(new DateTimeOffsetSerializer(BsonType.String));
+﻿using microservices.Entities;
+using Play.Common.MongoDB;  // Ez kell az AddMongo-hoz
+using Play.Common.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
-// Konfigurációs beállítások beolvasása
+// 1. ServiceSettings beolvasása (ez maradhat, ha máshol kell, de a Mongo-hoz nem feltétel)
 var serviceSettings = builder.Configuration
     .GetSection(nameof(ServiceSettings))
     .Get<ServiceSettings>();
 
-var mongoDbSettings = builder.Configuration
-    .GetSection(nameof(MongoDbSettings))
-    .Get<MongoDbSettings>();
-
-// Szolgáltatások regisztrálása
 builder.Services.AddSingleton(serviceSettings);
 
-builder.Services.AddSingleton(serviceProvider =>
+// 2. Swagger és Controller beállítások
+builder.Services.AddControllers(options => 
 {
-    var mongoClient = new MongoClient(mongoDbSettings.ConnectionString);
-    return mongoClient.GetDatabase(serviceSettings.ServiceName);
+    // Opcionális: Ez segít, hogy az Async metódusokból levágja a rendszer az "Async" végződést a route-okban
+    options.SuppressAsyncSuffixInActionNames = false; 
 });
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
-builder.Services.AddSingleton<IRepository<Item>>(serviceProvider =>
-{
-    var database = serviceProvider.GetRequiredService<IMongoDatabase>();
-    return new MongoRepository<Item>(database, "items");
-});
+// 3. A LÉNYEG: A kézi beállítások helyett csak ezt az egy sort használd!
+// Ez beállítja a Serializereket (Guid, Date) és létrehozza a kapcsolatot is.
+builder.Services.AddMongo()
+                .AddMongoRepository<Item>("items");
 
 var app = builder.Build();
 
@@ -51,12 +37,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
 app.UseAuthorization();
+
 app.MapControllers();
 
 app.Run();
-
-//ezeket kéne beleírni
-
-builder.Services.AddMongo()
-       .AddMongoRepository<Item>("items");
