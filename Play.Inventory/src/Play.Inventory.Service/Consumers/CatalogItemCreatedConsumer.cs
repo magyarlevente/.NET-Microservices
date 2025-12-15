@@ -29,7 +29,7 @@ namespace Play.Inventory.Service.Consumers
             {
                 Id = message.ItemId,
                 Name = message.Name,
-                Description = message.Description // JAVÍTVA: Nagy D!
+                Description = message.Description
             };
 
             await repository.CreateAsync(item);

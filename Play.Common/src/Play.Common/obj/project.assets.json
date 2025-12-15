@@ -1747,7 +1747,7 @@
     "/Users/user/.nuget/packages/": {}
   },
   "project": {
-    "version": "1.0.0",
+    "version": "1.0.2",
     "restore": {
       "projectUniqueName": "/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/Play.Common.csproj",
       "projectName": "Play.Common",

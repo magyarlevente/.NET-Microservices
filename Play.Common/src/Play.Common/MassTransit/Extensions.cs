@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using MassTransit;
 using Play.Common.Settings;
+using GreenPipes;
 
 namespace Play.Common.MassTransit
 {
@@ -38,6 +39,11 @@ namespace Play.Common.MassTransit
                         // configurator.ConfigureEndpoints(context, new KebabCaseEndpointNameFormatter(serviceSettings.ServiceName, false));
                         configurator.ConfigureEndpoints(context);
                     }
+
+                    configurator.UseMessageRetry(retryConfigurator =>
+                    {
+                        retryConfigurator.Interval(3, TimeSpan.FromSeconds(5));
+                    });
                 });
             });
 
