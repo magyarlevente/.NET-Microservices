@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using microservices.Entities;
 using Play.Common;
+using Play.Catalog.Contracts;
+using MassTransit;
+using System.Linq;
 
 
 namespace microservices.Controllers
@@ -15,18 +18,23 @@ namespace microservices.Controllers
     public class ItemsController : ControllerBase
     {
         private readonly IRepository<Item> itemsRepository;
+        private readonly IPublishEndpoint publishEndpoint;
 
-        public ItemsController(IRepository<Item> itemsRepository)
+        private static int requestCounter = 0;
+
+
+        public ItemsController(IRepository<Item> itemsRepository, IPublishEndpoint publishEndpoint)
         {
             this.itemsRepository = itemsRepository;
+            this.publishEndpoint = publishEndpoint;
         }
 
         [HttpGet]
-        public async Task <IEnumerable<ItemDto>> GetAsync()
+        public async Task <ActionResult<IEnumerable<ItemDto>>> GetAsync()
         {
             var items = (await itemsRepository.GetAllAsync())
                         .Select(item => item.AsDto());
-            return items;
+            return Ok(items);
         }
 
         //GET/items/{id}
@@ -44,7 +52,6 @@ namespace microservices.Controllers
 
 
         //POST/items
-        // POST/items
         [HttpPost]
         public async Task<ActionResult<ItemDto>> PostAsync(CreateItemDto createItemDto)
         {
@@ -56,12 +63,12 @@ namespace microservices.Controllers
                 CreatedDate = DateTimeOffset.UtcNow,
             };
             await itemsRepository.CreateAsync(item);
-    
-            // MÓDOSÍTÁS ITT: CreatedAtRoute használata a Controller/Action nevek helyett
+
+            await publishEndpoint.Publish(new CatalogItemCreated(item.Id, item.Name, item.Description));
+
             var itemDto = item.AsDto();
 
             return CreatedAtRoute("GetItem", new { id = itemDto.Id }, itemDto);
-        //                     ^ Route név            ^ Paraméterek       ^ Válasz törzse
         }
 
 
@@ -81,6 +88,8 @@ namespace microservices.Controllers
 
             await itemsRepository.UpdateAsync(existingItem);
 
+            await publishEndpoint.Publish(new CatalogItemUpdated(existingItem.Id, existingItem.Name, existingItem.Description));
+
             return NoContent();
         }
 
@@ -96,6 +105,8 @@ namespace microservices.Controllers
             }
 
             await itemsRepository.RemoveAsync(item.Id);
+
+            await publishEndpoint.Publish(new CatalogItemDeleted(item.Id));
 
             return NoContent();
         }

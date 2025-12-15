@@ -1,12 +1,25 @@
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\bin\Release\net9.0\Play.Common.deps.json
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\bin\Release\net9.0\Play.Common.dll
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\bin\Release\net9.0\Play.Common.pdb
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.csproj.AssemblyReference.cache
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.AssemblyInfoInputs.cache
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.AssemblyInfo.cs
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.csproj.CoreCompileInputs.cache
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.dll
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\refint\Play.Common.dll
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\Play.Common.pdb
-C:\Users\LMAGYAR\source\repos\Play.Common\src\Play.Common\obj\Release\net9.0\ref\Play.Common.dll
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/bin/Release/net9.0/Play.Common.deps.json
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/bin/Release/net9.0/Play.Common.dll
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/bin/Release/net9.0/Play.Common.pdb
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.csproj.AssemblyReference.cache
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.AssemblyInfoInputs.cache
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.AssemblyInfo.cs
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.csproj.CoreCompileInputs.cache
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.dll
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/refint/Play.Common.dll
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.pdb
+C:/Users/LMAGYAR/source/repos/Play.Common/src/Play.Common/obj/Release/net9.0/ref/Play.Common.dll
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.csproj.AssemblyReference.cache
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.GeneratedMSBuildEditorConfig.editorconfig
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.AssemblyInfoInputs.cache
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.AssemblyInfo.cs
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.csproj.CoreCompileInputs.cache
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.sourcelink.json
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.dll
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/refint/Play.Common.dll
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/Play.Common.pdb
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/bin/Release/net9.0/Play.Common.deps.json
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/bin/Release/net9.0/Play.Common.dll
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/bin/Release/net9.0/Play.Common.pdb
+/Users/user/Desktop/RDI/1-2 SPRINT/Play.Common/src/Play.Common/obj/Release/net9.0/ref/Play.Common.dll

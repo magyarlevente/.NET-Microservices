@@ -1,42 +1,46 @@
 ﻿using microservices.Entities;
-using Play.Common.MongoDB;  // Ez kell az AddMongo-hoz
+using Play.Common.MongoDB;
 using Play.Common.Settings;
+using Play.Common.MassTransit; // Ez fontos az új metódushoz
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// --- 1. SZOLGÁLTATÁSOK REGISZTRÁLÁSA ---
 
-// 1. ServiceSettings beolvasása (ez maradhat, ha máshol kell, de a Mongo-hoz nem feltétel)
+// ServiceSettings beolvasása
 var serviceSettings = builder.Configuration
     .GetSection(nameof(ServiceSettings))
     .Get<ServiceSettings>();
 
 builder.Services.AddSingleton(serviceSettings);
 
-// 2. Swagger és Controller beállítások
+// MongoDB és MassTransit beállítása (Play.Common-ból)
+// Figyeld meg: Nincs pontosvessző az AddMongoRepository után, így láncolhatjuk!
+builder.Services.AddMongo()
+                .AddMongoRepository<Item>("items")
+                .AddMassTransitWithRabbitMq(); // Ez helyettesíti a régi hosszú blokkot
+
+// Controller és Swagger beállítások
 builder.Services.AddControllers(options => 
 {
-    // Opcionális: Ez segít, hogy az Async metódusokból levágja a rendszer az "Async" végződést a route-okban
     options.SuppressAsyncSuffixInActionNames = false; 
 });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// 3. A LÉNYEG: A kézi beállítások helyett csak ezt az egy sort használd!
-// Ez beállítja a Serializereket (Guid, Date) és létrehozza a kapcsolatot is.
-builder.Services.AddMongo()
-                .AddMongoRepository<Item>("items");
-
+// --- 2. AZ ALKALMAZÁS FELÉPÍTÉSE ---
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// --- 3. MIDDLEWARE ---
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-app.UseHttpsRedirection();
 
 app.UseAuthorization();
 

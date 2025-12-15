@@ -13,14 +13,13 @@ namespace Play.Common.MongoDB
         public static IServiceCollection AddMongo(this IServiceCollection services)
         {
             // Serializer beállítások
-            BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
+            BsonSerializer.RegisterSerializer(new GuidSerializer(BsonType.String));
             BsonSerializer.RegisterSerializer(new DateTimeOffsetSerializer(BsonType.String));
 
             // MongoDB regisztráció
             services.AddSingleton(serviceProvider =>
             {
                 var configuration = serviceProvider.GetRequiredService<IConfiguration>();
-
                 var serviceSettings = configuration
                     .GetSection(nameof(ServiceSettings))
                     .Get<ServiceSettings>();
